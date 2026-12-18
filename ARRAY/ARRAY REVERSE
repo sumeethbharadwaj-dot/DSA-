@@ -1,0 +1,287 @@
+DSA Problem: Reverse an Array
+
+
+Let's understand all four approaches in Java, step by step.
+1. Understand the problem
+Given:
+int[] arr = {1, 4, 3, 2, 6, 5};
+
+
+We need to reverse the elements.
+Before reversing
+1
+
+4
+
+3
+
+2
+
+6
+
+5
+
+
+Reverse
+
+After reversing
+5
+
+6
+
+2
+
+3
+
+4
+
+1
+
+
+
+Output:
+5 6 2 3 4 1
+
+
+2. Approach 1: Auxiliary Array
+Idea: Create another array and copy the original elements in reverse order.
+
+Java code:
+
+class Solution {
+    public static void main(String[] args) {
+
+        int[] arr = {1, 4, 3, 2, 6, 5};
+
+        int n = arr.length;
+
+        int[] temp = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            temp[i] = arr[n - i - 1];
+        }
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = temp[i];
+        }
+
+        for (int num : arr) {
+            System.out.print(num + " ");
+        }
+    }
+}
+
+
+
+Important logic
+temp[i] = arr[n - i - 1];
+
+
+Suppose:
+- n = 6
+- i = 0
+Then:
+
+arr[6 - 0 - 1] = arr[5] = 5
+
+So the first element of temp becomes 5.
+i	n-i-1	Value
+0	5	5
+1	4	6
+2	3	2
+3	2	3
+4	1	4
+5	0	1
+Result: [5, 6, 2, 3, 4, 1]
+- Time: O(n)
+- Space: O(n)
+3. Approach 2: Two Pointers (Most important)
+Recommended approach
+This is the approach I recommend mastering.
+
+Idea: Use two pointers.
+- left starts from the beginning.
+- right starts from the end.
+- Swap their elements.
+- Move left forward and right backward.
+- Stop when left meets or crosses right.
+Java code
+
+class Solution {
+
+    public static void main(String[] args) {
+
+        int[] arr = {1, 4, 3, 2, 6, 5};
+
+        int left = 0;
+        int right = arr.length - 1;
+
+        while (left < right) {
+
+            int temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
+
+            left++;
+            right--;
+        }
+
+        for (int num : arr) {
+            System.out.print(num + " ");
+        }
+    }
+}
+
+
+
+Understand swapping
+Suppose:
+int a = 10;
+int b = 20;
+
+
+We want to exchange their values.
+int temp = a;
+a = b;
+b = temp;
+
+
+Now:
+- a = 20
+- b = 10
+Why use temp? Because if we directly assign a = b, the original value of a is lost.
+Dry run
+Array: [1, 4, 3, 2, 6, 5]
+
+Initially:
+
+left = 0, right = 5
+Step 1
+left = 0
+right = 5
+
+1
+
+4
+
+3
+
+2
+
+6
+
+5
+
+
+Swap 1 and 5.
+
+Step 2
+left = 1
+right = 4
+
+5
+
+4
+
+3
+
+2
+
+6
+
+1
+
+
+Swap 4 and 6.
+
+Step 3
+left = 2
+right = 3
+
+5
+
+6
+
+3
+
+2
+
+4
+
+1
+
+
+Swap 3 and 2.
+Final array
+5
+
+6
+
+2
+
+3
+
+4
+
+1
+
+
+
+Now left = 3 and right = 2.
+
+Condition left < right is false. Loop stops!
+
+Complexity:
+- Time: O(n)
+- Space: O(1)
+4. Approach 3: Single Pointer
+Instead of two pointers, use one pointer and calculate the opposite index.
+for (int i = 0; i < n / 2; i++) {
+
+    int temp = arr[i];
+
+    arr[i] = arr[n - i - 1];
+
+    arr[n - i - 1] = temp;
+}
+
+
+Understand this expression:
+arr[n - i - 1]
+
+
+It finds the opposite element.
+i	Opposite index
+0	5
+1	4
+2	3
+Notice that we only traverse half the array.
+- Time: O(n)
+- Space: O(1)
+5. Approach 4: Built-in methods
+Java has Collections.reverse() for Lists, but not directly for primitive int[] arrays.
+
+You can convert the array into a List, reverse it and copy it back.
+
+However, for DSA interviews, understand the manual swapping approach first.
+6. Comparison of approaches
+Approach	Time	Space
+Auxiliary array	O(n)	O(n)
+Two pointers	O(n)	O(1)
+Single pointer	O(n)	O(1)
+Built-in	O(n)	O(n)
+Interview recommendation: Two pointers or single pointer.
+7. Test your understanding
+Question 1. Why do we use left < right in the while loop?
+To traverse the complete array twice.
+To stop swapping when the pointers meet or cross.
+To sort the array.
+To find the maximum element.
+
+Check answer
+
+8. Your LeetCode/DSA learning takeaway
+Remember these three concepts:
+1. Traversal: Visiting array elements using loops.
+2. Swapping: Exchanging two elements using a temporary variable.
+3. Two Pointers: Using tw
